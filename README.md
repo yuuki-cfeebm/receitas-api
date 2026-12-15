@@ -1,6 +1,6 @@
 # receitas-api
 
-API REST do app de receitas. Extrai receitas de fotos e prints com o Google Gemini (`gemini-2.5-flash`) e salva no Firebase Firestore (coleção `recipes`).
+API REST do app de receitas. Extrai receitas de fotos e prints com o Google Gemini (`gemini-3.5-flash-lite`) e salva no Firebase Firestore (coleção `recipes`).
 
 Stack: Node.js, Express 5, TypeScript, Zod 4, Multer, `@google/genai` e `firebase-admin`.
 
