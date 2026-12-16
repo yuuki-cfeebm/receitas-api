@@ -75,6 +75,8 @@ curl -F "image=@print.jpg" http://localhost:3333/api/recipes/extract
 }
 ```
 
+No POST/PUT, o campo opcional `foto` aceita uma data URL JPEG, PNG ou WEBP com até 300.000 caracteres. O `/extract` não devolve `foto`.
+
 As receitas salvas também trazem `id`, `criadoEm` e `atualizadoEm` (datas em ISO 8601). Um corpo inválido retorna `400 VALIDATION_ERROR`, com `details.fieldErrors`.
 
 ## Estrutura

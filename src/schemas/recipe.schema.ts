@@ -21,8 +21,17 @@ export const ReceitaExtractedSchema = z.object({
   passos: z.array(PassoSchema).min(1),
 });
 
-/** Corpo aceito em POST/PUT /api/recipes (mesmo contrato da extração). */
-export const ReceitaInputSchema = ReceitaExtractedSchema;
+/** Limite da foto em caracteres; o documento do Firestore aceita no máximo 1 MiB no total. */
+const MAX_FOTO_LENGTH = 300_000;
+
+/** Corpo aceito em POST/PUT /api/recipes: o contrato da extração mais a foto do prato (data URL). */
+export const ReceitaInputSchema = ReceitaExtractedSchema.extend({
+  foto: z
+    .string()
+    .max(MAX_FOTO_LENGTH, "Foto muito grande.")
+    .regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/, "Foto inválida. Envie uma data URL JPEG, PNG ou WEBP.")
+    .optional(),
+});
 
 export const RecipeIdParamsSchema = z.object({
   id: z.string().trim().min(1).max(1500),
@@ -34,7 +43,7 @@ export type ReceitaExtracted = z.infer<typeof ReceitaExtractedSchema>;
 export type ReceitaInput = z.infer<typeof ReceitaInputSchema>;
 
 /** Receita como devolvida pela API. */
-export type Receita = ReceitaExtracted & {
+export type Receita = ReceitaInput & {
   id: string;
   criadoEm: string;
   atualizadoEm: string;
